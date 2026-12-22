@@ -1,1 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><title>Your Key</title></head>
+<body style="font-family:sans-serif; text-align:center; margin-top:50px;">
+  <h2>Your Key</h2>
+  <p id="key" style="font-size:20px; font-weight:bold;"></p>
+  <button onclick="copyKey()">Copy Key</button>
+  <p>Paste this into: <code>getgenv().Key = "PASTE_HERE"</code></p>
 
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get("key") || params.get("token") || "No key found";
+    document.getElementById("key").innerText = token;
+
+    function copyKey() {
+      navigator.clipboard.writeText(token);
+      alert("Copied!");
+    }
+  </script>
+</body>
+</html>
